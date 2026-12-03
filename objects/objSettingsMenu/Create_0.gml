@@ -25,30 +25,20 @@ categoria_mouse = -1;
 // Define de onde o menu de configurações foi aberto
 origem = "pausa";
 
-// Inicializa as configurações globais, caso ainda não existam
-if (!variable_global_exists("configuracoes"))
-{
-    global.configuracoes = {
-        audio: {
-            volume_geral: 1
-        },
 
-        texto: {},
+// Configurações dos sliders de áudio
+slider_x = panel_x + 50;
+slider_y = panel_y + 105;
+slider_sfx_y = panel_y + 185;
 
-        idioma: "pt-BR",
+slider_w = 200;
+slider_raio = 8;
 
-        video: {}
-    };
-}
-
-//Slider do volume
-slider_x = panel_x + 50;       // Início da barra
-slider_y = panel_y + 115;      // Posição vertical
-slider_w = 200;                // Largura da barra
-slider_raio = 8;               // Raio do círculo
-
-// Interação do slider
 slider_arrastando = false;
+slider_tipo = "";
+
+// Controle do som de teste SFX
+sfx_teste_id = -1;
 
 
 // Dropdown do idioma

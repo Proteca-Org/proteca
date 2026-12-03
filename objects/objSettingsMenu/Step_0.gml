@@ -40,6 +40,9 @@ for (var i = 0; i < 4; i++)
 	    if (mouse_check_button_pressed(mb_left))
 	    {
 	        categoria_selecionada = i;
+			
+			// Reproduz o som de interação
+            scrPlaySFX(sndTesteSFX);
 	    }
 	}
 }
@@ -57,9 +60,10 @@ if (keyboard_check_pressed(vk_escape))
 }
 
 
-// Interação do slider de volume
-// Area clicavel da barra
-var mouse_sobre_slider = point_in_rectangle(
+// Interação dos sliders de áudio
+
+// Área clicavel do slider de música
+var mouse_sobre_slider_musica = point_in_rectangle(
     mouse_gui_x,
     mouse_gui_y,
     slider_x - 5,
@@ -68,31 +72,87 @@ var mouse_sobre_slider = point_in_rectangle(
     slider_y + 12
 );
 
-// Começa a arrastar ao clicar na barra
+// Área clicavel do slider de SFX
+var mouse_sobre_slider_sfx = point_in_rectangle(
+    mouse_gui_x,
+    mouse_gui_y,
+    slider_x - 5,
+    slider_sfx_y - 12,
+    slider_x + slider_w + 5,
+    slider_sfx_y + 12
+);
+
+// Começa a arrastar um slider
 if (categoria_selecionada == 0
-    && mouse_sobre_slider
     && mouse_check_button_pressed(mb_left))
 {
-    slider_arrastando = true;
+    if (mouse_sobre_slider_musica)
+    {
+        slider_arrastando = true;
+        slider_tipo = "musica";
+    }
+    else if (mouse_sobre_slider_sfx)
+    {
+        slider_arrastando = true;
+        slider_tipo = "sfx";
+
+	    // Reproduz o som de teste uma vez
+	    sfx_teste_id = audio_play_sound(sndTesteSFX, 0, false);
+    }
 }
 
-// Atualiza o volume enquanto arrasta
+// Atualiza o valor enquanto arrasta
 if (slider_arrastando)
 {
     if (mouse_check_button(mb_left))
     {
-        global.configuracoes.audio.volume_geral = clamp(
+        var novo_volume = clamp(
             (mouse_gui_x - slider_x) / slider_w,
             0,
             1
         );
+
+        // Atualiza o slider selecionado
+        if (slider_tipo == "musica")
+        {
+            global.configuracoes.audio.volume_musica = novo_volume;
+			 // Busca o GameManager
+		    var gameManager = instance_find(objGameManager, 0);
+
+		    // Aplica o volume à música do jogo
+		    if (instance_exists(gameManager))
+		    {
+		        audio_sound_gain(
+		            gameManager.musica_jogo_id,
+		            novo_volume,
+		            0
+		        );
+		    }
+
+        }
+        else if (slider_tipo == "sfx")
+        {
+            // Atualiza o volume nas configurações
+		    global.configuracoes.audio.volume_sfx = novo_volume;
+
+		    // Ajusta o volume do som de teste
+		    if (audio_is_playing(sfx_teste_id))
+		    {
+		        audio_sound_gain(
+		            sfx_teste_id,
+		            novo_volume,
+		            0
+		        );
+		    }
+        }
     }
     else
     {
         // O jogador soltou o botão do mouse
         slider_arrastando = false;
+        slider_tipo = "";
 
-        // Salva as configurações no arquivo JSON
+        // Salva as configurações
         scrSaveSettings();
     }
 }

@@ -187,70 +187,128 @@ draw_set_color(c_black);
 
 switch (categoria_selecionada)
 {
-    case 0:
-	    // 2x para deixar a escrita mais forte
-        draw_text_transformed(
-            panel_x + 30,
-            panel_y + 50,
-            "Volume Geral",
-            0.65,
-            0.65,
-            0
-        );
-        
-        draw_text_transformed(
-            panel_x + 31,
-            panel_y + 50,
-            "Volume Geral",
-            0.65,
-            0.65,
-            0
-        );
+   case 0:
+	    // Título: Volume da Música
+	    draw_text_transformed(
+	        panel_x + 30,
+	        panel_y + 50,
+	        "Volume da Música",
+	        0.65,
+	        0.65,
+	        0
+	    );
+
+	    draw_text_transformed(
+	        panel_x + 31,
+	        panel_y + 50,
+	        "Volume da Música",
+	        0.65,
+	        0.65,
+	        0
+	    );
+
+	    // Barra da música
+	    draw_set_color(c_gray);
+
+	    draw_rectangle(
+	        slider_x,
+	        slider_y - 3,
+	        slider_x + slider_w,
+	        slider_y + 3,
+	        false
+	    );
+
+	    // Indicador da música
+	    var slider_musica_x = slider_x
+	        + slider_w * global.configuracoes.audio.volume_musica;
+
+	    draw_set_color(c_blue);
+
+	    draw_circle(
+	        slider_musica_x,
+	        slider_y,
+	        slider_raio,
+	        false
+	    );
+
+	    // Porcentagem da música
+	    var musica_porcentagem = round(
+	        global.configuracoes.audio.volume_musica * 100
+	    );
+
+	    draw_set_color(c_black);
+
+	    draw_text_transformed(
+	        slider_x + slider_w + 20,
+	        slider_y - 5,
+	        string(musica_porcentagem) + "%",
+	        0.8,
+	        0.8,
+	        0
+	    );
 
 
-        
-		// Barra do slider
-		draw_set_color(c_gray);
+	    // Título: Volume dos SFX
+	    draw_text_transformed(
+	        panel_x + 30,
+	        panel_y + 130,
+	        "Volume dos SFX",
+	        0.65,
+	        0.65,
+	        0
+	    );
 
-		draw_rectangle(
-		    slider_x,
-		    slider_y - 3,
-		    slider_x + slider_w,
-		    slider_y + 3,
-		    false
-		);
+	    draw_text_transformed(
+	        panel_x + 31,
+	        panel_y + 130,
+	        "Volume dos SFX",
+	        0.65,
+	        0.65,
+	        0
+	    );
 
-		// Posição do indicador conforme o volume
-		var slider_indicador_x = slider_x
-		    + slider_w * global.configuracoes.audio.volume_geral;
+	    // Barra dos SFX
+	    draw_set_color(c_gray);
 
-		// Desenha o indicador
-		draw_set_color(c_blue);
+	    draw_rectangle(
+	        slider_x,
+	        slider_sfx_y - 3,
+	        slider_x + slider_w,
+	        slider_sfx_y + 3,
+	        false
+	    );
 
-		draw_circle(
-		    slider_indicador_x,
-		    slider_y,
-		    slider_raio,
-		    false
-		);
-		
-		// Mostra o volume atual em porcentagem
-		var volume_porcentagem = round(
-		    global.configuracoes.audio.volume_geral * 100
-		);
+	    // Indicador dos SFX
+	    var slider_sfx_indicador_x = slider_x
+	        + slider_w * global.configuracoes.audio.volume_sfx;
 
-		draw_set_color(c_black);
+	    draw_set_color(c_blue);
 
-		draw_text_transformed(
-		    slider_x + slider_w + 20,
-		    slider_y - 5,
-		    string(volume_porcentagem) + "%",
-		    0.8,
-		    0.8,
-		    0
-		);
-		
-        break;
+	    draw_circle(
+	        slider_sfx_indicador_x,
+	        slider_sfx_y,
+	        slider_raio,
+	        false
+	    );
+
+	    // Porcentagem dos SFX
+	    var sfx_porcentagem = round(
+	        global.configuracoes.audio.volume_sfx * 100
+	    );
+
+	    draw_set_color(c_black);
+
+	    draw_text_transformed(
+	        slider_x + slider_w + 20,
+	        slider_sfx_y - 5,
+	        string(sfx_porcentagem) + "%",
+	        0.8,
+	        0.8,
+	        0
+	    );
+
+	    break;
+	
     case 1:
         draw_text_transformed(
             panel_x + 30,
