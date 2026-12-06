@@ -38,6 +38,18 @@ if (!variable_global_exists("horseEscaped")) {
     global.horseEscaped = false;
 }
 
+// Carrega as configurações salvas do jogador.
+scrLoadSettings();
+
+// inicia a musica de fundo do jogo
+musica_jogo_id = audio_play_sound(sndTesteMusica, 0, true);
+
+// aplica o volune configurado
+audio_sound_gain(
+    musica_jogo_id,
+    global.configuracoes.audio.volume_musica,
+    0
+);
 if (!variable_global_exists("anxietyDefeated")) {
     global.anxietyDefeated = false;
 }
