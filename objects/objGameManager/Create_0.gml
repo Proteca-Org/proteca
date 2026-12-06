@@ -17,11 +17,16 @@ global.dialogs = {};
 global.dialogConsumedClick = false;
 global.cutscene = false;
 global.cutscenesPlayed = {};
-
+global.dialogoAnsiedade4Visto = false;
+global.dialogoAnsiedade5Visto = false;
+global.dialogoAnsiedade6Visto = false;
+global.dialogoAnsiedade7Visto = false;
+global.dialogoAnsiedade8Visto = false;
 // flags de história
 global.encontrouPapel    = false;
 global.paperPassword     = "";
-
+global.plateClean        = false;
+global.brotherFound = false;
 // gênero do protagonista e do irmão/irmã/irmane — "M" | "F" | "N"
 // sobrescritos ao passar pela room rmGenderSelect
 global.playerGender  = "M";
@@ -45,3 +50,6 @@ audio_sound_gain(
     global.configuracoes.audio.volume_musica,
     0
 );
+if (!variable_global_exists("anxietyDefeated")) {
+    global.anxietyDefeated = false;
+}
