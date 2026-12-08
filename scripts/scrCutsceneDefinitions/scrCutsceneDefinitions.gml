@@ -133,9 +133,9 @@ function scrCutsceneDefinitions(cutscene_id) {
 
 	        { action: "move", target: objPlayer, target_position: { x: 582, y: objPlayer.y }, velocity: 3 },
 
-	        { action: "move", target: objPlayer, target_position: { x: 582, y: 220 }, velocity: 3 },
+	        { action: "move", target: objPlayer, target_position: { x: 582, y: 185 }, velocity: 3 },
 
-	        { action: "teleport", target: "rmParentsBedroom", target_position: { x: 200, y: 250 } },
+	        { action: "teleport", target: "rmParentsBedroom", target_position: { x: 180, y: 240 } },
 
 			{ action: "set_visible", target: objPlayer, value: false },
 			
@@ -153,11 +153,11 @@ function scrCutsceneDefinitions(cutscene_id) {
 			
 			{ action: "dialog", key: "quarto_dos_pais_1" },
 			
-			{ action: "move", target: objPlayer, target_position: { x: 184, y: 195}, velocity: 3 },
+			{ action: "move", target: objPlayer, target_position: { x: 180, y: 205}, velocity: 3 },
 			
 			{ action: "set_visible", target: objPlayer, value: true },
 			
-			{ action: "move", target: objPlayer, target_position: { x: 185, y: 320}, velocity: 3 },
+			{ action: "move", target: objPlayer, target_position: { x: 180, y: 320}, velocity: 3 },
 			
 			{ action: "dialog", key: "quarto_dos_pais_2" },
 			
