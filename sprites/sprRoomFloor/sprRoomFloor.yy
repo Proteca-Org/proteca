@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"sprRoomFloor",
   "bboxMode":0,
-  "bbox_bottom":417,
+  "bbox_bottom":439,
   "bbox_left":0,
-  "bbox_right":539,
+  "bbox_right":853,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -14,9 +14,9 @@
   "frames":[
     {"$GMSpriteFrame":"v1","%Name":"c26f2055-086c-4971-b54b-861545dac76f","name":"c26f2055-086c-4971-b54b-861545dac76f","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
-  "gridX":0,
-  "gridY":0,
-  "height":418,
+  "gridX":1,
+  "gridY":1,
+  "height":440,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"a0437a3e-7d00-4196-b7cf-f4c0765973d2","blendMode":0,"displayName":"default","isLocked":false,"name":"a0437a3e-7d00-4196-b7cf-f4c0765973d2","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":540,
+  "width":854,
 }
