@@ -1,4 +1,4 @@
 visible = false;
-target_x = 200;
-target_y = 250;
+target_x = 180;
+target_y = 240;
 target_room = rmParentsBedroom;
