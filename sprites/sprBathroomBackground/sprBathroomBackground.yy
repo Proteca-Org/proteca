@@ -2,9 +2,9 @@
   "$GMSprite":"v2",
   "%Name":"sprBathroomBackground",
   "bboxMode":0,
-  "bbox_bottom":944,
+  "bbox_bottom":500,
   "bbox_left":0,
-  "bbox_right":1610,
+  "bbox_right":853,
   "bbox_top":0,
   "collisionKind":1,
   "collisionTolerance":0,
@@ -16,7 +16,7 @@
   ],
   "gridX":0,
   "gridY":0,
-  "height":945,
+  "height":501,
   "HTile":false,
   "layers":[
     {"$GMImageLayer":"","%Name":"b720fd45-ef6f-49f7-bf6c-97ee9323ed33","blendMode":0,"displayName":"default","isLocked":false,"name":"b720fd45-ef6f-49f7-bf6c-97ee9323ed33","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
@@ -86,5 +86,5 @@
   },
   "type":0,
   "VTile":false,
-  "width":1611,
+  "width":854,
 }
